@@ -1,0 +1,106 @@
+﻿@using Microsoft.AspNetCore.Http
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Yemek Tarifleri</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+
+<body>
+
+<header class="main-header">
+    <div class="logo-area">
+        <div class="logo-icon">
+            <i class="fa-solid fa-utensils"></i>
+        </div>
+        <div>
+            <h3>Yemek Tarifleri</h3>
+            <p>Lezzetli tarifler paylaş, keşfet, ilham al!</p>
+        </div>
+    </div>
+
+    <nav class="main-nav">
+        <a asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+        <a asp-controller="Recipes" asp-action="Index">Tarifler</a>
+        <a asp-controller="Recipes" asp-action="Create" class="share-link">
+            <i class="fa-regular fa-paper-plane"></i>
+            Tarif Paylaş
+        </a>
+    </nav>
+
+    <div class="header-icons">
+        <a asp-controller="Recipes" asp-action="Index" class="icon-link">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </a>
+
+        <a asp-controller="Profile" asp-action="Index" class="icon-link">
+            <i class="fa-regular fa-heart"></i>
+        </a>
+
+        @{
+            var username = Context.Session.GetString("Username");
+        }
+
+        @if (string.IsNullOrEmpty(username))
+        {
+            <a asp-controller="Account" asp-action="Login" class="login-link">
+                <span class="user-circle">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+                 Giriş Yap
+            </a>
+        }
+        else
+        {
+            <div class="profile-dropdown">
+                <button class="profile-btn" type="button">
+                    <span class="user-circle">
+                        <i class="fa-solid fa-user"></i>
+                    </span>
+                </button>
+
+                <div class="dropdown-content">
+                    <a asp-controller="Profile" asp-action="Index">Profilim</a>
+                    <a asp-controller="Account" asp-action="Logout">Çıkış Yap</a>
+                </div>
+            </div>
+        }
+    </div>
+</header>
+
+<main>
+    @RenderBody()
+</main>
+
+<footer class="footer-section">
+    <div class="footer-simple">
+        <h3>🍽️ Yemek Tarifleri</h3>
+        <p>Lezzetli tarifleri keşfet, paylaş ve favorilerine ekle.</p>
+
+        <div class="footer-links">
+            <a asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+            <a asp-controller="Recipes" asp-action="Index">Tarifler</a>
+            <a asp-controller="Recipes" asp-action="Create">Tarif Paylaş</a>
+            <a asp-controller="Profile" asp-action="Index">Profilim</a>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 Yemek Tarifleri. Tüm hakları saklıdır.
+        </div>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,176 @@
+@model YemekTarifPaylasimSistemi.Models.User
+
+@{
+    ViewData["Title"] = "Profilim";
+
+    var section = ViewBag.Section as string ?? "tarifler";
+
+    var recipes = ViewBag.MyRecipes as List<YemekTarifPaylasimSistemi.Models.Recipe>
+                  ?? new List<YemekTarifPaylasimSistemi.Models.Recipe>();
+
+    var favoriteRecipes = ViewBag.FavoriteRecipes as List<YemekTarifPaylasimSistemi.Models.Recipe>
+                          ?? new List<YemekTarifPaylasimSistemi.Models.Recipe>();
+
+    var comments = ViewBag.MyComments as List<YemekTarifPaylasimSistemi.Models.Comment>
+                   ?? new List<YemekTarifPaylasimSistemi.Models.Comment>();
+}
+
+<section class="profile-layout">
+
+    <div class="profile-sidebar">
+        <div class="profile-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+
+        <h2>@Model.Username</h2>
+        <p>ÜYE</p>
+
+        <div class="profile-numbers">
+            <div>
+                <strong>@recipes.Count</strong>
+                <span>Tarif</span>
+            </div>
+
+            <div>
+                <strong>@favoriteRecipes.Count</strong>
+                <span>Favori</span>
+            </div>
+
+            <div>
+                <strong>@comments.Count</strong>
+                <span>Yorum</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-content">
+
+        <div class="profile-tabs">
+            <a asp-controller="Profile"
+               asp-action="Index"
+               asp-route-section="tarifler"
+               class="@(section == "tarifler" ? "active" : "")">
+                Tariflerim
+            </a>
+
+            <a asp-controller="Profile"
+               asp-action="Index"
+               asp-route-section="favoriler"
+               class="@(section == "favoriler" ? "active" : "")">
+                Favorilerim
+            </a>
+
+            <a asp-controller="Profile"
+               asp-action="Index"
+               asp-route-section="yorumlar"
+               class="@(section == "yorumlar" ? "active" : "")">
+                Yorumlarım
+            </a>
+        </div>
+
+        @if (section == "tarifler")
+        {
+            <h3>Paylaştığım Tarifler</h3>
+
+            @if (recipes.Count == 0)
+            {
+                <div class="empty-profile">
+                    <i class="fa-regular fa-file-lines"></i>
+                    <p>Henüz paylaştığın bir tarif yok.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var recipe in recipes)
+                {
+                    <div class="profile-recipe-card">
+                        <img src="@recipe.ImageUrl" alt="@recipe.Title" />
+
+                        <div class="profile-recipe-info">
+                            <h4>@recipe.Title</h4>
+                            <p>@recipe.Category</p>
+                        </div>
+
+                        <div class="profile-actions">
+                            <a asp-controller="Recipes"
+                               asp-action="Edit"
+                               asp-route-id="@recipe.Id"
+                               class="edit-btn">
+                                Düzenle
+                            </a>
+
+                            <form asp-controller="Recipes" asp-action="Delete" method="post">
+                                <input type="hidden" name="id" value="@recipe.Id" />
+
+                                <button type="submit"
+                                        class="delete-btn"
+                                        onclick="return confirm('Bu tarifi silmek istediğinize emin misiniz?')">
+                                    Sil
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                }
+            }
+        }
+        else if (section == "favoriler")
+        {
+            <h3>Favori Tariflerim</h3>
+
+            @if (favoriteRecipes.Count == 0)
+            {
+                <div class="empty-profile">
+                    <i class="fa-regular fa-heart"></i>
+                    <p>Henüz favorilere eklediğin bir tarif yok.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var recipe in favoriteRecipes)
+                {
+                    <a asp-controller="Recipes"
+                       asp-action="Details"
+                       asp-route-id="@recipe.Id"
+                       class="profile-recipe-card profile-recipe-link">
+
+                        <img src="@recipe.ImageUrl" alt="@recipe.Title" />
+
+                        <div class="profile-recipe-info">
+                            <h4>@recipe.Title</h4>
+                            <p>@recipe.Category</p>
+                        </div>
+                    </a>
+                }
+            }
+        }
+        else if (section == "yorumlar")
+        {
+            <h3>Yorumlarım</h3>
+
+            @if (comments.Count == 0)
+            {
+                <div class="empty-profile">
+                    <i class="fa-regular fa-comment"></i>
+                    <p>Henüz yorum yapmadın.</p>
+                </div>
+            }
+            else
+            {
+                @foreach (var comment in comments)
+                {
+                    <div class="profile-comment-card">
+                        <p>@comment.Content</p>
+
+                        <a asp-controller="Recipes"
+                           asp-action="Details"
+                           asp-route-id="@comment.RecipeId">
+                            Tarife Git
+                        </a>
+                    </div>
+                }
+            }
+        }
+
+    </div>
+
+</section>

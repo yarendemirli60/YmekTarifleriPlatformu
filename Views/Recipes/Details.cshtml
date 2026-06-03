@@ -1,0 +1,120 @@
+@model YemekTarifPaylasimSistemi.Models.Recipe
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    var comments = ViewBag.Comments as List<YemekTarifPaylasimSistemi.Models.Comment>
+                   ?? new List<YemekTarifPaylasimSistemi.Models.Comment>();
+
+    bool isFavorite = ViewBag.IsFavorite ?? false;
+}
+
+<section class="detail-page">
+
+    <div class="detail-hero">
+
+        <img src="@Model.ImageUrl" alt="@Model.Title" />
+
+        <div class="detail-info">
+
+            <span class="category-badge">
+                @Model.Category
+            </span>
+
+            <h1>@Model.Title</h1>
+
+            <p>@Model.Description</p>
+
+            <div class="recipe-list-meta">
+                <span>👥 @Model.ServingCount kişilik</span>
+                <span>⏱ Hazırlık: @Model.PrepTime dk</span>
+                <span>🔥 Pişirme: @Model.CookTime dk</span>
+            </div>
+
+            <form asp-controller="Recipes"
+                  asp-action="ToggleFavorite"
+                  method="post">
+
+                <input type="hidden"
+                       name="recipeId"
+                       value="@Model.Id" />
+
+                <button class="favorite-btn" type="submit">
+
+                    @if (isFavorite)
+                    {
+                        <text>❤️ Favorilerden Çıkar</text>
+                    }
+                    else
+                    {
+                        <text>🤍 Favorilere Ekle</text>
+                    }
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="detail-content">
+
+        <div class="detail-box">
+            <h2>🥕 Malzemeler</h2>
+
+            <p style="white-space: pre-line;">
+                @Model.Ingredients
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h2>👨‍🍳 Yapılışı</h2>
+
+            <p style="white-space: pre-line;">
+                @Model.Instructions
+            </p>
+        </div>
+
+        <div class="detail-box">
+
+            <h2>💬 Yorumlar</h2>
+
+            @if (comments.Count == 0)
+            {
+                <p>Henüz yorum yapılmamış.</p>
+            }
+            else
+            {
+                @foreach (var comment in comments)
+                {
+                    <div class="comment-item">
+                        @comment.Content
+                    </div>
+                }
+            }
+
+            <form asp-controller="Recipes"
+                  asp-action="AddComment"
+                  method="post"
+                  class="comment-form">
+
+                <input type="hidden"
+                       name="recipeId"
+                       value="@Model.Id" />
+
+                <textarea name="content"
+                          placeholder="Yorumunuzu yazın..."
+                          required></textarea>
+
+                <button type="submit">
+                    Yorum Yap
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>

@@ -1,0 +1,80 @@
+@model YemekTarifPaylasimSistemi.Models.Recipe
+
+@{
+    ViewData["Title"] = "Tarif Paylaş";
+}
+
+<section class="create-page">
+    <div class="create-card">
+
+        <h1>Tarif Paylaş</h1>
+        <p>Kendi tarifini ekleyerek diğer kullanıcılarla paylaş.</p>
+
+        <form asp-controller="Recipes"
+              asp-action="Create"
+              method="post"
+              enctype="multipart/form-data">
+
+            <label>Tarif Adı</label>
+            <input asp-for="Title"
+                   placeholder="Örn: Mercimek Çorbası"
+                   required />
+
+            <label>Kısa Açıklama</label>
+            <textarea asp-for="Description"
+                      placeholder="Tarif hakkında kısa bilgi"
+                      required></textarea>
+
+            <label>Kategori</label>
+            <select asp-for="Category" required>
+                <option value="">Kategori seçiniz</option>
+                <option>Çorbalar</option>
+                <option>Ana Yemekler</option>
+                <option>Tatlılar</option>
+                <option>Salatalar</option>
+                <option>Zeytinyağlılar</option>
+                <option>Hamur İşleri</option>
+            </select>
+
+            <label>Kaç Kişilik?</label>
+            <input asp-for="ServingCount"
+                   type="number"
+                   placeholder="Örn: 4"
+                   required />
+
+            <label>Hazırlanma Süresi (Dakika)</label>
+            <input asp-for="PrepTime"
+                   type="number"
+                   placeholder="Örn: 20"
+                   required />
+
+            <label>Pişirme Süresi (Dakika)</label>
+            <input asp-for="CookTime"
+                   type="number"
+                   placeholder="Örn: 30"
+                   required />
+
+            <label>Fotoğraf Yükle</label>
+            <input type="file"
+                   name="imageFile"
+                   accept="image/*"
+                   required />
+
+            <label>Malzemeler</label>
+            <textarea asp-for="Ingredients"
+                      placeholder="Malzemeleri yazınız"
+                      required></textarea>
+
+            <label>Yapılış</label>
+            <textarea asp-for="Instructions"
+                      placeholder="Yapılış adımlarını yazınız"
+                      required></textarea>
+
+            <button type="submit">
+                Tarifi Paylaş
+            </button>
+
+        </form>
+
+    </div>
+</section>

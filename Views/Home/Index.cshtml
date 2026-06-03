@@ -1,0 +1,96 @@
+﻿@model List<YemekTarifPaylasimSistemi.Models.Recipe>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="hero-section">
+    <div class="hero-text">
+        <h1>Lezzetli Tarifler</h1>
+        <h2>Keşfet, Paylaş, <span>İlham Al!</span></h2>
+        <p>Binlerce yemek tarifi arasından sana en uygun olanı seç,<br />
+            kendi tariflerini paylaş ve mutfağa renk kat!</p>
+
+        <form asp-controller="Recipes" asp-action="Index" method="get" class="hero-search">
+            <input type="text" name="search" placeholder="Tarif, malzeme veya kategori ara..." />
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i> Ara
+            </button>
+        </form>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-header">
+        <h2>🌿 Kategoriler</h2>
+        <a asp-controller="Recipes" asp-action="Index">Tüm Kategoriler →</a>
+    </div>
+
+    <div class="category-row">
+        <a asp-controller="Recipes" asp-action="Index" asp-route-category="Çorbalar" class="category-card">
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554" />
+            <p>Çorbalar</p>
+        </a>
+
+        <a asp-controller="Recipes" asp-action="Index" asp-route-category="Ana Yemekler" class="category-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" />
+            <p>Ana Yemekler</p>
+        </a>
+
+        <a asp-controller="Recipes" asp-action="Index" asp-route-category="Zeytinyağlılar" class="category-card">
+            <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7" />
+            <p>Zeytinyağlılar</p>
+        </a>
+
+        <a asp-controller="Recipes" asp-action="Index" asp-route-category="Tatlılar" class="category-card">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587" />
+            <p>Tatlılar</p>
+        </a>
+
+        <a asp-controller="Recipes" asp-action="Index" asp-route-category="Hamur İşleri" class="category-card">
+            <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" />
+            <p>Hamur İşleri</p>
+        </a>
+
+        <a asp-controller="Recipes" asp-action="Index" asp-route-category="Salatalar" class="category-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd" />
+            <p>Salatalar</p>
+        </a>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="section-header">
+        <h2>🔥 Popüler Tarifler</h2>
+        <a asp-controller="Recipes" asp-action="Index">Tümünü Gör →</a>
+    </div>
+
+    <div class="recipe-row">
+        @if (Model == null || Model.Count == 0)
+        {
+            <p>Henüz tarif eklenmedi.</p>
+        }
+        else
+        {
+            @foreach (var recipe in Model)
+            {
+                <a asp-controller="Recipes"
+                   asp-action="Details"
+                   asp-route-id="@recipe.Id"
+                   class="recipe-card">
+
+                    <img src="@recipe.ImageUrl" alt="@recipe.Title" />
+
+                    <div class="recipe-body">
+                        <h3>@recipe.Title</h3>
+
+                        <div class="recipe-meta">
+                            <span>👥 @recipe.ServingCount kişilik</span>
+                            <span>⏱ @recipe.PrepTime dk</span>
+                        </div>
+                    </div>
+                </a>
+            }
+        }
+    </div>
+</section>-

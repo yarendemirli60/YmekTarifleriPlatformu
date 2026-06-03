@@ -1,0 +1,56 @@
+@model YemekTarifPaylasimSistemi.Models.User
+
+@{
+    ViewData["Title"] = "Üye Ol";
+}
+
+<section class="auth-page">
+    <div class="auth-card">
+
+        <h1>Üye Ol</h1>
+        <p>Yeni hesap oluşturarak tarif paylaşmaya başlayın.</p>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="auth-error">
+                @ViewBag.Error
+            </div>
+        }
+
+        <form asp-controller="Account"
+              asp-action="Register"
+              method="post">
+
+            <label>Kullanıcı Adı</label>
+            <input asp-for="Username"
+                   placeholder="Kullanıcı adınız"
+                   required />
+
+            <label>E-posta</label>
+            <input asp-for="Email"
+                   type="email"
+                   placeholder="E-posta adresiniz"
+                   required />
+
+            <label>Şifre</label>
+            <input asp-for="Password"
+                   type="password"
+                   placeholder="Şifreniz"
+                   required />
+
+            <button type="submit">
+                Kayıt Ol
+            </button>
+
+        </form>
+
+        <div class="auth-link">
+            Zaten hesabın var mı?
+            <a asp-controller="Account"
+               asp-action="Login">
+                Giriş Yap
+            </a>
+        </div>
+
+    </div>
+</section>-
